@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mayah Mart - Online Shop</title>
+<style>
+  body { font-family: Arial, sans-serif; background: #f5f5f5; margin: 0; padding: 20px; scroll-behavior: smooth; }
+.container { max-width: 1100px; margin: auto; background: white; padding: 20px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+  h1 { color: #2e7d32; text-align: center; }
+.header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; }
+.open-247 { background: #4caf50; color: white; padding: 6px 12px; border-radius: 20px; font-weight: bold; }
+.grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 20px; }
+  table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 14px; }
+  th, td { padding: 10px; border-bottom: 1px solid #ddd; text-align: left; }
+  th { background: #2e7d32; color: white; }
+  button,.btn { background: #2e7d32; color: white; border: none; padding: 10px 16px; border-radius: 6px; cursor: pointer; margin: 4px; text-decoration: none; display: inline-block; font-size: 14px; }
+  button:hover,.btn:hover { background: #1b5e20; }
+.btn-whatsapp { background: #25D366; }
+.btn-whatsapp:hover { background: #1da851; }
+.btn-online { background: #ff9800; }
+.btn-online:hover { background: #e68900; }
+.cart,.records,.cctv,.staff,.cards,.ads,.items-section,.online-order { padding: 15px; background: #e8f5e9; border-radius: 8px; margin-top: 20px; }
+.payment { margin-top: 20px; display: none; }
+  input, select, textarea { padding: 8px; margin: 5px 0; width: 100%; box-sizing: border-box; border: 1px solid #ccc; border-radius: 4px; }
+.voltage { font-size: 24px; font-weight: bold; color: #2e7d32; }
+.status { padding: 4px 8px; border-radius: 4px; color: white; font-size: 12px; }
+.ok { background: #4caf50; }
+.warn { background: #ff9800; }
+.bad { background: #f44336; }
+.off { background: #9e9e9e; }
+.clock { font-size: 14px; color: #555; }
+.card { border: 2px solid #2e7d32; border-radius: 8px; padding: 12px; margin: 8px 0; background: white; }
+.card h4 { margin: 0 0 5px 0; color: #2e7d32; }
+ section { scroll-margin-top: 20px; }
+.notice { background: #fff3cd; border-left: 4px solid #ff9800; padding: 10px; margin: 10px 0; }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>🏪 Mayah Mart - 24/7 Online Shop</h1>
+    <div>
+      <span class="open-247">24/7 OPEN</span>
+      <div class="clock" id="clock"></div>
+    </div>
+  </div>
+
+  <div class="notice">
+    <b>📞 No Calls Policy:</b> For orders, inquiries, ads, promotions, or recruitment, reach us only via WhatsApp 0704393624. No phone calls accepted.
+  </div>
+
+  <!-- All Buttons Assembled - All Active -->
+  <div class="ads" id="quickActions">
+    <h3>📢 Quick Actions</h3>
+    <button onclick="scrollToSection('onlineOrder')">Buy Online Now</button>
+    <button onclick="scrollToSection('items')">Browse Items</button>
+    <button onclick="scrollToSection('cart')">View Cart</button>
+    <button onclick="scrollToSection('staff')">Staff Duty</button>
+    <button onclick="scrollToSection('cctv')">CCTV Status</button>
+    <button onclick="scrollToSection('records')">Sales Records</button>
+    <button onclick="scrollToSection('regForm')">Savings Card</button>
+    <a href="https://wa.me/256704393624?text=Hi%20Mayah%20Mart%20-%20Online%20Order" target="_blank" class="btn btn-whatsapp">WhatsApp Order</a>
+    <a href="https://wa.me/256704393624?text=Hi%20Mayah%20Mart%20-%20Advertisement" target="_blank" class="btn btn-whatsapp">WhatsApp Ads</a>
+    <a href="https://wa.me/256704393624?text=Hi%20Mayah%20Mart%20-%20Promotion" target="_blank" class="btn btn-whatsapp">WhatsApp Promotions</a>
+    <a href="https://wa.me/256704393624?text=Hi%20Mayah%20Mart%20-%20Staff%20Recruitment" target="_blank" class="btn btn-whatsapp">Staff Recruitment</a>
+    <p style="font-size: 13px; margin-top: 8px;">📱 WhatsApp Only: 0704393624 | No calls accepted</p>
+  </div>
+
+  <!-- Online Order Form -->
+  <section class="online-order" id="onlineOrder">
+    <h3>🛒 Buy Online - Order via WhatsApp</h3>
+    <p>Select items, fill details, click "Send Order to WhatsApp". No calling needed.</p>
+    <div style="max-width: 500px;">
+      <input type="text" id="orderName" placeholder="Your Full Name" required>
+      <input type="text" id="orderPhone" placeholder="Your WhatsApp Number" required>
+      <textarea id="orderAddress" placeholder="Delivery Address" rows="3" required></textarea>
+      <select id="orderItem">
+        <option value="">Select Item</option>
+      </select>
+      <input type="number" id="orderQty" placeholder="Quantity" min="1" value="1">
+      <button class="btn-online" onclick="sendWhatsAppOrder()">Send Order to WhatsApp 0704393624</button>
+    </div>
+    <p style="font-size: 12px; color: #555;">After sending, our team will confirm price + delivery on WhatsApp. Payment: Mobile Money, Cash on Delivery, or Card.</p>
+  </section>
+
+  <div class="grid">
+    <div>
+      <section class="items-section" id="items">
+        <h3>All Items - In Store & Online</h3>
+        <table id="itemsTable">
+          <tr><th>Item</th><th>Price UGX</th><th>Add to Cart</th></tr>
+        </table>
+        <button onclick="scrollToSection('cart')">Next → Cart</button>
+      </section>
+
+      <section class="cart" id="cart">
+        <h3>Cart</h3>
+        <div id="cartList">Cart is empty</div>
+        <h4>Total: UGX <span id="total">0</span></h4>
+        <button onclick="showPayment()">Checkout</button>
+        <button onclick="scrollToSection('paymentBox')">Next → Payment</button>
+        <button onclick="scrollToSection('onlineOrder')">Or Order Online via WhatsApp</button>
+      </section>
+
+      <section class="payment" id="paymentBox">
+        <h3>Select Payment Method</h3>
+        <button onclick="pay('Mobile Money')">Mobile Money</button>
+        <button onclick="pay('Cash on Delivery')">Cash on Delivery</button>
+        <button onclick="pay('Card')">Card</button>
+        <button onclick="scrollToSection('records')">Next → Sales Records</button>
+
+        <div id="mmPrompt" style="display:none; margin-top:15px;">
+          <input type="text" id="mmNumber" placeholder="Enter Mobile Money number">
+          <button onclick="confirmMM()">Send Prompt</button>
+        </div>
+      </section>
+
+      <div id="receipt" style="margin-top:20px; font-weight:bold;"></div>
+      <button onclick="scrollToSection('quickActions')">↑ Back to Top</button>
+    </div>
+
+    <div>
+      <section class="staff" id="staff">
+        <h3>👥 Staff on Duty - 24/7 Shifts</h3>
+        <table id="staffTable">
+          <tr><th>Role</th><th>Name</th><th>Status</th><th>Action</th></tr>
+        </table>
+        <button onclick="scrollToSection('cctv')">Next → CCTV</button>
+      </section>
+
+      <section class="cctv" id="cctv">
+        <h3>🔒 CCTV System Monitor</h3>
+        <p>Voltage: <span class="voltage" id="voltage">0V</span></p>
+        <p>Status: <span class="status ok" id="voltStatus">Checking...</span></p>
+        <button onclick="toggleCCTV()">Simulate Power Fluctuation</button>
+        <button onclick="scrollToSection('records')">Next → Sales Records</button>
+      </section>
+
+      <section class="records" id="records">
+        <h3>📅 Daily Sales Records</h3>
+        <table id="recordsTable">
+          <tr><th>Date</th><th>Items</th><th>Total UGX</th><th>Payment</th></tr>
+        </table>
+        <button onclick="clearRecords()">Clear Records</button>
+        <button onclick="scrollToSection('regForm')">Next → Register Card</button>
+      </section>
+    </div>
+  </div>
+
+  <!-- Customer Savings Cards -->
+  <section class="cards" id="regForm">
+    <h3>💳 Mayah Mart Savings Card Registration</h3>
+    <p>Register for savings card. Get discounts on online + in-store purchases.</p>
+    <div style="max-width: 400px;">
+      <input type="text" id="custName" placeholder="Full Name">
+      <input type="text" id="custPhone" placeholder="WhatsApp Number">
+      <input type="text" id="custID" placeholder="National ID Number">
+      <button onclick="registerCard()">Register Card</button>
+    </div>
+
+    <h4>Registered Cards</h4>
+    <div id="cardsList"></div>
+    <button onclick="scrollToSection('quickActions')">↑ Back to Top</button>
+  </section>
+</div>
+
+<script>
+const items = [
+  {name: "Rice 5kg", price: 4500},
+  {name: "Cooking Oil 3L", price: 5200},
+  {name: "Milk 1L", price: 800},
+  {name: "Bread", price: 600},
+  {name: "Eggs 12pcs", price: 1200},
+  {name: "Sugar 2kg", price: 1800},
+  {name: "Noodles Pack", price: 300},
+  {name: "Bottled Water 1.5L", price: 250}
+];
+
+const staff = [
+  {role: "Cashier", name: "Aisha Nakato", status: "On Duty"},
+  {role: "Cashier", name: "Moses Okello", status: "Off Duty"},
+  {role: "Cleaning", name: "Grace Namuli", status: "On Duty"},
+  {role: "Cleaning", name: "John Ssewava", status: "Off Duty"},
+  {role: "Security", name: "Peter Wanyama", status: "On Duty"},
+  {role: "Security", name: "Sarah Atieno", status: "On Duty"}
+];
+
+let cart = [];
+let dailyRecords = JSON.parse(localStorage.getItem('mayahRecords') || '[]');
+let customerCards = JSON.parse(localStorage.getItem('mayahCards') || '[]');
+let cctvVoltage = 220;
+
+function scrollToSection(id) {
+  document.getElementById(id).scrollIntoView({behavior: 'smooth'});
+}
+
+function loadItems() {
+  const table = document.getElementById("itemsTable");
+  const select = document.getElementById("orderItem");
+
+  items.forEach((item, i) => {
+    table.innerHTML += `<tr>
+      <td>${item.name}</td>
+      <td>${item.price}</td>
+      <td><button onclick="addToCart(${i})">Add</button></td>
+    </tr>`;
+    select.innerHTML += `<option value="${item.name} - UGX ${item.price}">${item.name} - UGX ${item.price}</option>`;
+  });
+  loadStaff();
+  loadRecords();
+  loadCards();
+  updateVoltage();
+  updateClock();
+  setInterval(updateClock, 1000);
+}
+
+function loadStaff() {
+  const table = document.getElementById("staffTable");
+  table.innerHTML = "<tr><th>Role</th><th>Name</th><th>Status</th><th>Action</th></tr>";
+  staff.forEach((s, i) => {
+    const statusClass = s.status === "On Duty"? "ok" : "off";
+    table.innerHTML += `<tr>
+      <td>${s.role}</td>
+      <td>${s.name}</td>
+      <td><span class="status ${statusClass}">${s.status}</span></td>
+      <td><button onclick="toggleStaff(${i})">Toggle</button></td>
+    </tr>`;
+  });
+}
+
+function toggleStaff(i) {
+  staff[i].status = staff[i].status === "On Duty"? "Off Duty" : "On Duty";
+  loadStaff();
+}
+
+function addToCart(i) {
+  cart.push(items[i]);
+  updateCart();
+}
+
+function updateCart() {
+  const cartList = document.getElementById("cartList");
+  const totalEl = document.getElementById("total");
+  if(cart.length === 0) {
+    cartList.innerHTML = "Cart is empty";
+    totalEl.textContent = 0;
+    return;
+  }
+  let html = "";
+  let total = 0;
+  cart.forEach(item => {
+    html += `<div>${item.name} - UGX ${item.price}</div>`;
+    total += item.price;
+  });
+  cartList.innerHTML = html;
+  totalEl.textContent = total;
+}
+
+function showPayment() {
+  if(cart.length === 0) { alert("Cart is empty"); return; }
+  document.getElementById("paymentBox").style.display = "block";
+  scrollToSection('paymentBox');
+}
+
+function pay(method) {
+  const total = cart.reduce((sum, item) => sum + item.price, 0);
+  if(method === "Mobile Money") {
+    document.getElementById("mmPrompt").style.display = "block";
+    window.pendingTotal = total;
+  } else {
+    saveRecord(method, total);
+    showReceipt(method, total);
+  }
+}
+
+function confirmMM() {
+  const num = document.getElementById("mmNumber").value;
+  if(!num) { alert("Enter number"); return; }
+  saveRecord(`Mobile Money - ${num}`, window.pendingTotal);
+  document.getElementById("receipt").innerHTML =
+    `📱 Payment prompt sent to ${num} for UGX ${window.pendingTotal}<br>Confirm on your phone... Payment successful!<br>Thank you for shopping at Mayah Mart`;
+  resetCart();
+}
+
+function showReceipt(method, total) {
+  document.getElementById("receipt").innerHTML =
+    `✅ Payment via ${method} successful! Total: UGX ${total}<br>Thank you for shopping at Mayah Mart 24/7 Online`;
+  resetCart();
+}
+
+function saveRecord(method, total) {
+  const now = new Date();
+  const record = {
+    date: now.toLocaleDateString(),
+    time: now.toLocaleTimeString(),
+    items: cart.length,
+    total: total,
+    method: method
+  };
+  dailyRecords.push(record);
+  localStorage.setItem('mayahRecords', JSON.stringify(dailyRecords));
+  loadRecords();
+}
+
+function loadRecords() {
+  const table = document.getElementById("recordsTable");
+  table.innerHTML = "<tr><th>Date</th><th>Items</th><th>Total UGX</th><th>Payment</th></tr>";
+  dailyRecords.slice().reverse().forEach(r => {
+    table.innerHTML += `<tr>
+      <td>${r.date} ${r.time}</td>
+      <td>${r.items}</td>
+      <td>${r.total}</td>
+      <td>${r.method}</td>
+    </tr>`;
+  });
+}
+
+function clearRecords() {
+  if(confirm("Clear all sales records?")) {
+    dailyRecords = [];
+    localStorage.removeItem('mayahRecords');
+    loadRecords();
+  }
+}
+
+function resetCart() {
+  cart = [];
+  updateCart();
+  document.getElementById("paymentBox").style.display = "none";
+  document.getElementById("mmPrompt").style.display = "none";
+}
+
+function updateVoltage() {
+  document.getElementById("voltage").textContent = cctvVoltage + "V";
+  const statusEl = document.getElementById("voltStatus");
+  if(cctvVoltage >= 210 && cctvVoltage <= 230) {
+    statusEl.className = "status ok";
+    statusEl.textContent = "Normal";
+  } else if(cctvVoltage >= 190) {
+    statusEl.className = "status warn";
+    statusEl.textContent = "Low Voltage";
+  } else {
+    statusEl.className = "status bad";
+    statusEl.textContent = "Critical - CCTV Offline";
+  }
+}
+
+function toggleCCTV() {
+  cctvVoltage = cctvVoltage === 220? 185 : 220;
+  updateVoltage();
+}
+
+function updateClock() {
+  document.getElementById("clock").textContent = new Date().toLocaleString();
+}
+
+// Online Order via WhatsApp
+function sendWhatsAppOrder() {
+  const name = document.getElementById("orderName").value.trim();
+  const phone = document.getElementById("orderPhone").value.trim();
+  const address = document.getElementById("orderAddress").value.trim();
+  const item = document.getElementById("orderItem").value;
+  const qty = document.getElementById("orderQty").value;
+
+  if(!name ||!phone ||!address ||!item ||!qty) {
+    alert("Fill all order details");
+    return;
+  }
+
+  const message = `Hello Mayah Mart!%0A%0A*Online Order*%0AName: ${name}%0AWhatsApp: ${phone}%0AAddress: ${address}%0AItem: ${item}%0AQuantity: ${qty}%0A%0APlease confirm price and delivery.`;
+  const whatsappURL = `https://wa.me/256704393624?text=${message}`;
+  window.open(whatsappURL, '_blank');
+
+  alert("Order sent to WhatsApp 0704393624. No calling needed. Wait for confirmation.");
+}
+
+// Customer Card System
+function registerCard() {
+  const name = document.getElementById("custName").value.trim();
+  const phone = document.getElementById("custPhone").value.trim();
+  const id = document.getElementById("custID").value.trim();
+
+  if(!name ||!phone ||!id) {
+    alert("Fill all fields");
+    return;
+  }
+
+  const cardNo = "MM" + Date.now().toString().slice(-6);
+  const card = {
+    cardNo: cardNo,
+    name: name,
+    phone: phone,
+    id: id,
+    date: new Date().toLocaleDateString(),
+    savings: 0
+  };
+
+  customerCards.push(card);
+  localStorage.setItem('mayahCards', JSON.stringify(customerCards));
+
+  alert(`Card Registered Successfully!\nCard No: ${cardNo}\nName: ${name}\nUse this card for online orders too.`);
+
+  document.getElementById("custName").value = "";
+  document.getElementById("custPhone").value = "";
+  document.getElementById("custID").value = "";
+
+  loadCards();
+}
+
+function loadCards() {
+  const div = document.getElementById("cardsList");
+  if(customerCards.length === 0) {
+    div.innerHTML = "No cards registered yet";
+    return;
+  }
+  div.innerHTML = "";
+  customerCards.slice().reverse().forEach(c => {
+    div.innerHTML += `<div class="card">
+      <h4>Mayah Mart Savings Card</h4>
+      <b>Card No:</b> ${c.cardNo}<br>
+      <b>Name:</b> ${c.name}<br>
+      <b>WhatsApp:</b> ${c.phone}<br>
+      <b>ID:</b> ${c.id}<br>
+      <b>Registered:</b> ${c.date}<br>
+      <b>Savings Balance:</b> UGX ${c.savings}
+    </div>`;
+  });
+}
+
+loadItems();
+</script>
+</body>
+</html>
